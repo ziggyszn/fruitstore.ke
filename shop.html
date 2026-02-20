@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fruit Store - Premium Fresh Fruits</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+
+
+<style>
+/* CSS Variables for easy color management */
+:root {
+    --primary: #16a34a;
+    --secondary: #22c55e;
+    --accent: #fbbf24;
+    --bg-gradient: linear-gradient(135deg, #f0fff4, #e6fffa);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{
+    background: var(--bg-gradient);
+    overflow-x:hidden;
+    color: #1f2937;
+}
+
+/* Floating Emojis */
+.emoji{
+    position:fixed; font-size:24px; animation:float 10s linear infinite; opacity:0.3; z-index: -1;
+}
+@keyframes float{
+    0%{transform:translateY(100vh) rotate(0deg);}
+    100%{transform:translateY(-10vh) rotate(360deg);}
+}
+
+/* Header & Search */
+header{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:15px 50px; background:rgba(255,255,255,0.8);
+    backdrop-filter:blur(15px); position:sticky; top:0; z-index:1000;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+.logo{ font-size:26px; font-weight:800; color: var(--primary); }
+
+.search-container {
+    flex: 0 1 400px;
+    position: relative;
+}
+.search-bar {
+    width: 100%; padding: 10px 20px; border-radius: 50px;
+    border: 2px solid #e5e7eb; outline: none; transition: 0.3s;
+}
+.search-bar:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.1); }
+
+.cart-icon{ cursor:pointer; position:relative; font-size:24px; }
+.cart-count{
+    position:absolute; top:-8px; right:-10px; background:#ef4444;
+    color:white; font-size:12px; border-radius:50%; padding:2px 6px;
+}
+
+/* Shop Section */
+.shop-section{padding:40px 50px;}
+.section-title { margin-bottom: 30px; font-weight: 800; font-size: 2rem; }
+
+.product-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:25px;
+}
+.product-card{
+    background: white; padding:20px; border-radius:24px;
+    box-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1); transition:0.3s;
+    display: flex; flex-direction: column;
+}
+.product-card:hover{transform:translateY(-10px);}
+.product-card img{
+    width:100%; height:180px; object-fit:cover; border-radius:18px; margin-bottom: 15px;
+}
+
+.rating { color: var(--accent); font-size: 14px; margin-bottom: 5px; }
+.nutrition-tag {
+    font-size: 11px; background: #f3f4f6; color: #4b5563;
+    padding: 4px 10px; border-radius: 12px; margin-top: 8px; font-style: italic;
+}
+
+.price-row {
+    display: flex; justify-content: space-between; align-items: center; margin-top: 15px;
+}
+.price{ color: var(--primary); font-weight:800; font-size: 1.2rem; }
+
+.add-btn {
+    padding:10px 20px; border:none; border-radius:12px;
+    background: var(--primary); color:white; font-weight:600; cursor:pointer; transition: 0.2s;
+}
+.add-btn:hover { background: var(--secondary); }
+
+/* Cart Drawer */
+.cart-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5); visibility: hidden; opacity: 0; transition: 0.3s; z-index: 1999;
+}
+.cart-overlay.active { visibility: visible; opacity: 1; }
+
+.cart{
+    position:fixed; right:-450px; top:0; width:400px; height:100%;
+    background:white; padding:30px; transition:0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index:2000; display: flex; flex-direction: column;
+}
+.cart.active{right:0;}
+
+.cart-header {
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 2px solid #f3f4f6; padding-bottom: 15px; margin-bottom: 20px;
+}
+.close-cart { 
+    background: #f3f4f6; border: none; font-size: 20px; 
+    width: 40px; height: 40px; border-radius: 50%; cursor: pointer; 
+}
+
+#cart-items { flex-grow: 1; overflow-y: auto; }
+.cart-item{
+    display:flex; justify-content:space-between; align-items: center;
+    padding: 12px 0; border-bottom: 1px solid #f9fafb;
+}
+
+.checkout-section { border-top: 2px solid #f3f4f6; padding-top: 20px; }
+.checkout-btn {
+    margin-top:15px; padding:15px; width:100%; border:none;
+    border-radius:15px; background: var(--primary); color:white;
+    font-weight:700; font-size: 1rem; cursor:pointer;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    header { flex-direction: column; gap: 15px; padding: 15px; }
+    .cart { width: 100%; right: -100%; }
+}
+
+</style>
+</head> 
+
+<body>
+
+  
+
+<div class="emoji" style="left:10%;">🍎</div>
+<div class="emoji" style="left:30%;animation-duration:12s;">🍌</div>
+<div class="emoji" style="left:50%;animation-duration:9s;">🍉</div>
+<div class="emoji" style="left:70%;animation-duration:14s;">🍍</div>
+<div class="emoji" style="left:90%;animation-duration:11s;">🍓</div>
+
+<header>
+    <div class="logo">🍏 Fruit Store</div>
+    <div class="search-container">
+        <input type="text" class="search-bar" id="search-input" placeholder="Search for fresh fruits..." onkeyup="filterFruits()">
+    </div>
+    <div class="cart-icon" onclick="toggleCart()">
+        🛒 <span class="cart-count" id="cart-count">0</span>
+    </div>
+</header>
+
+<div class="cart-overlay" id="overlay" onclick="toggleCart()"></div>
+
+<section class="shop-section">
+    <h2 class="section-title">Fresh Selection</h2>
+    <div class="product-grid" id="product-grid"></div>
+</section>
+
+<div class="cart" id="cart">
+    <div class="cart-header">
+        <h2>🛒 My Cart</h2>
+        <button class="close-cart" onclick="toggleCart()">×</button>
+    </div>
+    <div id="cart-items"></div>
+    
+    <div class="checkout-section">
+        <div style="display: flex; justify-content: space-between;">
+            <span>Total Amount:</span>
+            <span style="font-weight: 800; color: var(--primary);">KSH <span id="total">0</span></span>
+        </div>
+        <button class="checkout-btn" onclick="sendInvoice()">Send Invoice via WhatsApp</button>
+    </div>
+</div>
+
+<script>
+// Added Ratings and Nutrition Info
+const products = [
+    {name:"Apple", price:300, rating:4.8, nutrition:"High Fiber, Vitamin C", img:"apple"},
+    {name:"Banana", price:200, rating:4.5, nutrition:"Potassium, Energy Boost", img:"banana"},
+    {name:"Orange", price:400, rating:4.7, nutrition:"Vitamin C, Antioxidants", img:"orange"},
+    {name:"Mango", price:500, rating:4.9, nutrition:"Vitamin A, Fiber", img:"mango"},
+    {name:"Pineapple", price:600, rating:4.6, nutrition:"Bromelain, Vitamin C", img:"pineapple"},
+    {name:"Strawberry", price:500, rating:4.8, nutrition:"Antioxidants, Low Cal", img:"strawberry"},
+    {name:"Blueberry", price:700, rating:4.9, nutrition:"Superfood, Manganese", img:"blueberry"},
+    {name:"Watermelon", price:800, rating:4.7, nutrition:"Hydration, Lycopene", img:"watermelon"},
+    {name:"Papaya", price:400, rating:4.4, nutrition:"Digestive Enzymes", img:"papaya"},
+    {name:"Kiwi", price:500, rating:4.6, nutrition:"Vitamin K, High Fiber", img:"kiwi"},
+    {name:"Grapes", price:400, rating:4.5, nutrition:"Resveratrol, Hydration", img:"grapes"},
+    {name:"Lemon", price:300, rating:4.3, nutrition:"Detox, Vitamin C", img:"lemon"},
+    {name:"Cherry", price:600, rating:4.8, nutrition:"Melatonin, Anti-inflammatory", img:"cherry"},
+    {name:"Dragon Fruit", price:700, rating:4.7, nutrition:"Iron, Magnesium", img:"dragonfruit"},
+    {name:"Avocado", price:350, rating:4.9, nutrition:"Healthy Fats, Omega-3", img:"avocado"},
+    {name:"Passion Fruit", price:600, rating:4.8, nutrition:"Vitamin C, Fiber", img:"passionfruit"}
+    // ... you can easily add more items here
+];
+
+let cart = [];
+
+function displayProducts(filteredList = products) {
+    const grid = document.getElementById("product-grid");
+    grid.innerHTML = "";
+    
+    filteredList.forEach((p) => {
+        // Find index in original products array for the addToCart function
+        const originalIndex = products.findIndex(item => item.name === p.name);
+        
+        grid.innerHTML += `
+        <div class="product-card">
+            <img src="https://loremflickr.com/320/240/${p.img},fruit" alt="${p.name}">
+            <div class="rating">⭐ ${p.rating}</div>
+            <h4>${p.name}</h4>
+            <div class="nutrition-tag">✨ ${p.nutrition}</div>
+            <div class="price-row">
+                <p class="price">KSH ${p.price}</p>
+                <button class="add-btn" onclick="addToCart(${originalIndex})">Add</button>
+            </div>
+        </div>`;
+    });
+}
+
+function filterFruits() {
+    const searchTerm = document.getElementById("search-input").value.toLowerCase();
+    const filtered = products.filter(p => p.name.toLowerCase().includes(searchTerm));
+    displayProducts(filtered);
+}
+
+function addToCart(index){
+    cart.push(products[index]);
+    updateCart();
+    // Feedback effect
+    const btn = event.target;
+    btn.innerText = "Added!";
+    btn.style.background = "#fbbf24";
+    setTimeout(() => {
+        btn.innerText = "Add";
+        btn.style.background = "#16a34a";
+    }, 800);
+}
+
+function removeItem(i){
+    cart.splice(i,1);
+    updateCart();
+}
+
+function updateCart(){
+    const items = document.getElementById("cart-items");
+    const totalDisplay = document.getElementById("total");
+    const count = document.getElementById("cart-count");
+    items.innerHTML = "";
+    let total = 0;
+    
+    cart.forEach((item, i) => {
+        total += item.price;
+        items.innerHTML += `
+        <div class="cart-item">
+            <div>
+                <strong>${item.name}</strong><br>
+                <small style="color:#666">KSH ${item.price}</small>
+            </div>
+            <button class="delete-btn" onclick="removeItem(${i})" 
+                style="background:none; border:none; color:#ef4444; cursor:pointer; font-weight:bold;">Remove</button>
+        </div>`;
+    });
+    totalDisplay.textContent = total.toLocaleString();
+    count.textContent = cart.length;
+}
+
+function toggleCart(){
+    document.getElementById("cart").classList.toggle("active");
+    document.getElementById("overlay").classList.toggle("active");
+}
+
+function sendInvoice(){
+    if(cart.length === 0){ alert("Your cart is empty!"); return; }
+
+    let message = "🧾 *FRUIT STORE KE INVOICE*%0A---------------------------%0A";
+    let total = 0;
+
+    cart.forEach(item => {
+        message += `• ${item.name}: KSH ${item.price}%0A`;
+        total += item.price;
+    });
+
+    message += "---------------------------%0A";
+    message += `*Total Amount: KSH ${total}*%0A%0A`;
+    message += "Thank you for choosing Fruit Store! 🍏";
+
+    let phone = "254712345678"; 
+    window.open(`https://wa.me/${phone}?text=${message}`);
+}
+
+// Initialize
+displayProducts();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Story | Fruit Company</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(180deg, #f8fff5, #ffffff);
+    color: #333;
+}
+
+/* SECTION STYLE */
+section {
+    min-height: 100vh;
+    padding: 80px 10%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+}
+
+h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+}
+
+p {
+    max-width: 700px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+/* HERO */
+.hero {
+    background: linear-gradient(120deg, #4CAF50, #FF9800);
+    color: white;
+    text-align: center;
+}
+
+.hero button {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 30px;
+    background: white;
+    color: #4CAF50;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.hero button:hover {
+    background: #f1f1f1;
+}
+
+/* FLOATING IMAGES */
+.floating-img {
+    position: absolute;
+    width: 180px;
+    border-radius: 20px;
+    animation: float 6s ease-in-out infinite;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.float1 { top: 15%; right: 10%; }
+.float2 { bottom: 15%; left: 8%; animation-delay: 2s; }
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+
+/* CARDS */
+.card-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.card {
+    flex: 1 1 250px;
+    padding: 25px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.8);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+/* REVIEWS */
+.review {
+    background: #f9f9f9;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+/* SOCIAL LINKS */
+.social a {
+    margin-right: 15px;
+    text-decoration: none;
+    font-weight: 600;
+    color: #4CAF50;
+}
+
+/* FOOTER */
+footer {
+    background: #222;
+    color: white;
+    padding: 40px 10%;
+}
+
+footer h3 {
+    margin-bottom: 15px;
+}
+
+footer a {
+    color: #FF9800;
+    text-decoration: none;
+}
+
+footer .footer-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+footer p {
+    color: #bbb;
+}
+
+@media(max-width: 768px){
+    h1 { font-size: 2.2rem; }
+    .floating-img { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- SECTION 1 HERO -->
+<section class="hero">
+    <h1>From Farm to Future 🍊</h1>
+    <p>Delivering premium fruits with integrity, sustainability, and innovation.</p>
+    <button onclick="location.href='#contact'">Contact Us</button>
+</section>
+
+<!-- SECTION 2 EDUCATION -->
+<section>
+    <h2>🍎 Understanding Fruits</h2>
+    <p>Fruits are rich in antioxidants, vitamins, and fiber. We educate our community on seasonal cycles, ethical sourcing, and proper storage techniques to ensure maximum freshness and nutrition.</p>
+
+    <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf" class="floating-img float1">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9gA7UCFOyQOHmYkOpmYWR_7LiM305OqcPVw&s" class="floating-img float2">
+
+    <div class="card-container">
+        <div class="card">
+            <h3>Vitamins</h3>
+            <p>Essential nutrients like Vitamin C and A for immunity and health.</p>
+        </div>
+        <div class="card">
+            <h3>Quality Control</h3>
+            <p>Hand-selected and inspected for premium freshness.</p>
+        </div>
+        <div class="card">
+            <h3>Sustainability</h3>
+            <p>Supporting eco-friendly farming and ethical sourcing.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 3 COMPANY STORY -->
+<section>
+    <h2>🌱 Our Company Story</h2>
+    <p>What started as a small fruit trading operation has grown into a global distribution company. We partner directly with farmers and retailers to deliver excellence worldwide.</p>
+
+    <div class="card-container">
+        <div class="card">
+            <h3>Our Mission</h3>
+            <p>Deliver premium fruits while supporting farmers.</p>
+        </div>
+        <div class="card">
+            <h3>Our Vision</h3>
+            <p>Become a global leader in sustainable fruit distribution.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 4 TRANSPORT -->
+<section>
+    <h2>🚛 Transportation & Logistics</h2>
+    <p>We use refrigerated trucks, temperature-controlled storage, shipping containers, and air cargo to ensure your fruits arrive fresh and market-ready.</p>
+
+    <div class="card-container">
+        <div class="card">
+            <h3>Cold Chain</h3>
+            <p>Temperature monitoring from farm to destination.</p>
+        </div>
+        <div class="card">
+            <h3>Global Export</h3>
+            <p>Efficient international shipping solutions.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 5 PARTNERS -->
+<section>
+    <h2>🤝 Our Partners</h2>
+    <p>We collaborate with farmers, cooperatives, distributors, and retailers worldwide to ensure quality and consistency.</p>
+
+    <div class="card-container">
+        <div class="card">
+            <h3>Local Farmers</h3>
+            <p>Building long-term, fair partnerships.</p>
+        </div>
+        <div class="card">
+            <h3>Retail Chains</h3>
+            <p>Supplying premium produce globally.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 6 REVIEWS -->
+<section>
+    <h2>⭐ Client Reviews</h2>
+
+    <div class="review">
+        ⭐⭐⭐⭐⭐ 4.9/5 Average Rating  
+        <p>"Exceptional freshness and reliable delivery."</p>
+    </div>
+
+    <div class="review">
+        <p>"Professional, transparent, and consistent quality."</p>
+    </div>
+</section>
+
+<!-- SECTION 7 CONTACT -->
+<section id="contact">
+    <h2>📲 Stay Connected</h2>
+
+    <p>Email us for business inquiries or bulk orders:</p>
+    <p><a href="mailto:yourcompany@email.com">yourcompany@email.com</a></p>
+
+    <div class="social">
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">LinkedIn</a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-grid">
+        <div>
+            <h3>Fruit Company</h3>
+            <p>Premium Fruit Distribution & Global Supply</p>
+        </div>
+
+        <div>
+            <h3>Quick Links</h3>
+            <p><a href="#">Home</a></p>
+            <p><a href="#">Products</a></p>
+            <p><a href="#">Story</a></p>
+            <p><a href="#contact">Contact</a></p>
+        </div>
+
+        <div>
+            <h3>Contact</h3>
+            <p>Email: yourcompany@email.com</p>
+            <p>Phone: +123 456 789</p>
+            <p>Address: Your City, Country</p>
+        </div>
+    </div>
+
+    <p style="margin-top:30px; font-size:14px;">© 2026 Fruit Company. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
